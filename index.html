@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarea: Organizador Gráfico - Colegio Escolaris</title>
+    <style>
+        /* =========================================
+           PALETA DE COLORES - COLEGIO ESCOLARIS
+           ========================================= */
+        :root {
+            --orange-vibrant: #db6015;
+            --yellow-gold: #f7be00;
+            --blue-dark: #244b5a;
+            --bg-light-blue: #f0f8ff;
+            --white: #ffffff;
+            --text-main: #333333;
+            
+            /* Colores de las columnas */
+            --color-veo: #3bb2d0;
+            --color-pienso: #58c93a;
+            --color-pregunto: #f28a2a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light-blue);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .task-container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(36, 75, 90, 0.15);
+            overflow: hidden;
+            border: 4px solid var(--blue-dark);
+        }
+
+        /* Encabezado Principal */
+        .task-header {
+            background: linear-gradient(135deg, var(--blue-dark) 0%, #1a3642 100%);
+            color: var(--white);
+            padding: 30px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .task-header h1 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .task-header h2 {
+            color: var(--orange-vibrant);
+            font-size: 1.5rem;
+        }
+
+        .instructions {
+            padding: 20px 40px;
+            background-color: #fff9f0;
+            border-bottom: 2px solid var(--yellow-gold);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Estilos del Organizador */
+        .organizer-wrapper {
+            padding: 30px 40px;
+        }
+
+        .organizer-grid {
+            display: flex;
+            gap: 20px;
+            height: 400px; /* Altura fija para mantener proporción */
+        }
+
+        .organizer-col {
+            flex: 1;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .organizer-col:hover {
+            transform: translateY(-5px);
+        }
+
+        .organizer-col.veo { background-color: var(--color-veo); }
+        .organizer-col.pienso { background-color: var(--color-pienso); }
+        .organizer-col.pregunto { background-color: var(--color-pregunto); }
+        
+        .col-header {
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .col-header h3 {
+            margin: 0;
+            font-size: 1.8rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .col-header span {
+            font-size: 1rem;
+            display: block;
+            margin-top: 5px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .col-textarea {
+            flex: 1;
+            border: none;
+            margin: 0 10px 10px 10px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            resize: none;
+            background-color: rgba(255,255,255,0.95);
+            color: var(--text-main);
+            outline: none;
+            transition: background-color 0.2s;
+        }
+
+        .col-textarea:focus {
+            background-color: #ffffff;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Botón de descarga */
+        .action-area {
+            text-align: center;
+            padding: 0 40px 40px 40px;
+        }
+
+        .btn-download {
+            background-color: var(--orange-vibrant);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(219, 96, 21, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-download:hover {
+            background-color: #bf5210;
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(219, 96, 21, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .organizer-grid {
+                flex-direction: column;
+                height: auto;
+            }
+            .organizer-col {
+                height: 250px;
+            }
+            .task-header h1 { font-size: 2rem; }
+            .organizer-wrapper { padding: 20px; }
+            .action-area { padding: 0 20px 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="task-container">
+        <!-- Encabezado -->
+        <div class="task-header">
+            <h1>TAREA / INVESTIGACIÓN</h1>
+            <h2>Organizador Gráfico: Discriminación</h2>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="instructions">
+            <p><strong>Instrucciones:</strong> Piensa en una situación de discriminación de la que hayamos hablado en clase o que hayas investigado. Completa los 3 cuadros con tus propias ideas. ¡Al terminar, haz clic en el botón naranja para descargar tu tarea como imagen!</p>
+        </div>
+
+        <!-- Organizador Gráfico -->
+        <div class="organizer-wrapper">
+            <div class="organizer-grid">
+                
+                <!-- Columna 1: Veo -->
+                <div class="organizer-col veo">
+                    <div class="col-header">
+                        <h3>VEO</h3>
+                        <span>¿Qué es lo que observas?</span>
+                    </div>
+                    <textarea id="org-veo" class="col-textarea" placeholder="Escribe aquí los hechos o lo que puedes observar a simple vista..."></textarea>
+                </div>
+
+                <!-- Columna 2: Pienso -->
+                <div class="organizer-col pienso">
+                    <div class="col-header">
+                        <h3>PIENSO</h3>
+                        <span>¿Qué piensas que significa?</span>
+                    </div>
+                    <textarea id="org-pienso" class="col-textarea" placeholder="Escribe aquí qué crees que está pasando o por qué sucede..."></textarea>
+                </div>
+
+                <!-- Columna 3: Me pregunto -->
+                <div class="organizer-col pregunto">
+                    <div class="col-header">
+                        <h3>ME PREGUNTO</h3>
+                        <span>¿Qué te preguntas?</span>
+                    </div>
+                    <textarea id="org-pregunto" class="col-textarea" placeholder="Escribe aquí las dudas o preguntas que te surgen de esta situación..."></textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Área de Acción -->
+        <div class="action-area">
+            <button class="btn-download" onclick="downloadOrganizer()">
+                📥 Descargar mi Tarea (PNG)
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         LÓGICA JAVASCRIPT PARA DESCARGAR PNG
+         ========================================== -->
+    <script>
+        // Función auxiliar para ajustar el texto en múltiples líneas dentro del Canvas
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            for(let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                let metrics = context.measureText(testLine);
+                let testWidth = metrics.width;
+                if (testWidth > maxWidth && n > 0) {
+                    context.fillText(line, x, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(line, x, y);
+        }
+
+        // Función auxiliar para dibujar rectángulos con bordes redondeados en el Canvas
+        function drawRoundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Función principal para generar y descargar la imagen
+        function downloadOrganizer() {
+            // Crear un elemento canvas oculto en memoria
+            const canvas = document.createElement('canvas');
+            canvas.width = 1200;
+            canvas.height = 800;
+            const ctx = canvas.getContext('2d');
+
+            // 1. Dibujar el fondo base (blanco)
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 2. Dibujar el Encabezado tipo banner
+            ctx.fillStyle = '#244b5a'; // Azul oscuro Escolaris
+            ctx.fillRect(0, 0, canvas.width, 160);
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 45px "Segoe UI", Tahoma, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('TAREA / INVESTIGACIÓN', canvas.width / 2, 70);
+            
+            ctx.fillStyle = '#db6015'; // Naranja Escolaris
+            ctx.font = 'bold 28px "Segoe UI", Tahoma, sans-serif';
+            ctx.fillText('Organizador Gráfico: Discriminación', canvas.width / 2, 120);
+
+            // Pie de página en la imagen generada
+            ctx.fillStyle = '#999999';
+            ctx.font = '18px "Segoe UI", Tahoma, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('Colegio Escolaris - Formación Ciudadana (5° Primaria)', canvas.width - 40, canvas.height - 30);
+
+            // 3. Configuración de las 3 columnas
+            const colY = 200;
+            const colWidth = 350;
+            const colHeight = 520;
+            const gap = 35;
+            const startX = (canvas.width - (colWidth * 3 + gap * 2)) / 2;
+
+            const columns = [
+                { title: 'VEO', sub: '¿Qué es lo que observas?', color: '#3bb2d0', id: 'org-veo', x: startX },
+                { title: 'PIENSO', sub: '¿Qué piensas que significa?', color: '#58c93a', id: 'org-pienso', x: startX + colWidth + gap },
+                { title: 'ME PREGUNTO', sub: '¿Qué te preguntas?', color: '#f28a2a', id: 'org-pregunto', x: startX + (colWidth + gap) * 2 }
+            ];
+
+            // 4. Dibujar cada columna y su texto
+            columns.forEach(col => {
+                // Fondo de la columna de color
+                ctx.fillStyle = col.color;
+                drawRoundRect(ctx, col.x, colY, colWidth, colHeight, 15);
+
+                // Títulos (VEO, PIENSO, ME PREGUNTO)
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'center';
+                ctx.font = 'bold 36px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillText(col.title, col.x + colWidth / 2, colY + 55);
+                
+                ctx.font = 'italic 18px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillText(col.sub, col.x + colWidth / 2, colY + 85);
+
+                // Fondo blanco interior para las respuestas del alumno
+                ctx.fillStyle = '#ffffff';
+                drawRoundRect(ctx, col.x + 15, colY + 110, colWidth - 30, colHeight - 125, 10);
+
+                // Obtener texto del textarea
+                const userText = document.getElementById(col.id).value;
+                ctx.fillStyle = '#333333';
+                ctx.textAlign = 'left';
+                ctx.font = '22px "Segoe UI", Tahoma, sans-serif';
+                
+                // Si está vacío, poner un texto por defecto, si no, imprimir el texto del alumno
+                if(userText.trim() === '') {
+                    ctx.fillStyle = '#b3b3b3';
+                    wrapText(ctx, '(El estudiante no escribió respuesta)', col.x + 35, colY + 160, colWidth - 70, 32);
+                } else {
+                    wrapText(ctx, userText, col.x + 35, colY + 160, colWidth - 70, 32);
+                }
+            });
+
+            // 5. Generar enlace de descarga
+            const link = document.createElement('a');
+            link.download = 'Tarea_Discriminacion_Escolaris.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
